@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="utf-8">
     <title> 
-      Rumaleで書き直す - 
+      学習用データとテスト用データに分ける - 
       機械学習の基礎 | 
       HearthSide Programing School
     </title>
@@ -60,7 +60,7 @@
   <li class="mb-1 group" data-state-opened>
     <p class="flex items-center py-2 px-4 text-gray-300 rounded-md">
       <i class=" mr-3 text-lg side-column-lo-icon"></i>
-      <span class="text-xl">chapter2 :</span>
+      <span class="text-xl">chapter1 :</span>
       <span class="text-xl">機械学習の基礎</span>
     </p>
     <ul class="chapters pl-7 mt-2 hidden group-data-[state-opened]:block">
@@ -407,7 +407,7 @@
       
         
         <li class="mb-4">
-          <a href="/ml_1/knn/2026/10/05/knn_02.html" class="chapter  text-gray-300 text-sm flex items-center hover:text-gray-100 before:contents-[''] before:w-1 before:h-1 before:rounded-full before:bg-gray-300 before:mr-3">
+          <a href="/ml_1/knn/2026/10/06/knn_02.html" class="chapter  text-gray-300 text-sm flex items-center hover:text-gray-100 before:contents-[''] before:w-1 before:h-1 before:rounded-full before:bg-gray-300 before:mr-3">
             section2:<br>Rumaleで書き直す
           </a>
         </li>
@@ -415,7 +415,7 @@
       
         
         <li class="mb-4">
-          <a href="/ml_1/knn/2026/10/05/knn_03.html" class="chapter  text-gray-300 text-sm flex items-center hover:text-gray-100 before:contents-[''] before:w-1 before:h-1 before:rounded-full before:bg-gray-300 before:mr-3">
+          <a href="/ml_1/knn/2026/10/07/knn_03.html" class="chapter  text-gray-300 text-sm flex items-center hover:text-gray-100 before:contents-[''] before:w-1 before:h-1 before:rounded-full before:bg-gray-300 before:mr-3">
             section3:<br>学習用データとテスト用データに分ける
           </a>
         </li>
@@ -423,7 +423,7 @@
       
         
         <li class="mb-4">
-          <a href="/ml_1/knn/2026/10/05/knn_04.html" class="chapter  text-gray-300 text-sm flex items-center hover:text-gray-100 before:contents-[''] before:w-1 before:h-1 before:rounded-full before:bg-gray-300 before:mr-3">
+          <a href="/ml_1/knn/2026/10/08/knn_04.html" class="chapter  text-gray-300 text-sm flex items-center hover:text-gray-100 before:contents-[''] before:w-1 before:h-1 before:rounded-full before:bg-gray-300 before:mr-3">
             section4:<br>過学習を体験する
           </a>
         </li>
@@ -452,7 +452,7 @@
   </span>
   <span class="bread-section hidden">
     <i class="ri-arrow-drop-right-fill"></i>
-    <a class="">Rumaleで書き直す</a>
+    <a class="">学習用データとテスト用データに分ける</a>
   </span>
 </div>
 
@@ -464,13 +464,13 @@
     
       <p class="title border-b-4 pb-1">
         <i class="ri-book-line mr-3"></i>
-        chapter 2: 機械学習の基礎
+        chapter 1: 機械学習の基礎
       </p>
     
     <p class="title text-3xl mt-8 ml-5 page-chapter">
       
         <i class="ri-code-box-line"></i>
-        <span class="px-3 py-1">section2:</span>Rumaleで書き直す
+        <span class="px-3 py-1">section3:</span>学習用データとテスト用データに分ける
       
     </p>
   </h1>
@@ -482,7 +482,7 @@
           このセクションで学ぶ内容:
         
       </p>
-      機械学習ライブラリRumaleを使って、k近傍法で予測します。
+      データを学習用とテスト用に分けて、予測の正解率を測ります。
     </div>
     
   </div>
@@ -490,101 +490,99 @@
 
 
     <div class="markdown-body">
-      <h2 id="rumaleで書き直す">Rumaleで書き直す</h2>
+      <h2 id="学習用データとテスト用データに分ける">学習用データとテスト用データに分ける</h2>
 
-<h3 id="rumale-とは">Rumale とは</h3>
+<h3 id="予測が当たっているかどう確かめる">予測が当たっているか、どう確かめる？</h3>
 
-<p><strong>Rumale（ルマーレ）</strong> は、Ruby の機械学習ライブラリです。Python の scikit-learn に近い使い方ができ、k近傍法のほかにも、たくさんの手法がそろっています。内部では前のチャプターで使った Numo を使っています。</p>
+<p>前のセクションでは予測ができましたが、それが <strong>どれくらい当たるのか</strong> はまだわかりません。</p>
 
-<h3 id="インストール">インストール</h3>
+<p>確かめるには、答えがわかっているデータで予測してみて、正解と比べればよさそうです。ただし、<strong>学習に使ったデータで確かめるのは反則</strong> です。</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ml <span class="nv">$ </span>gem <span class="nb">install </span>rumale
+<p>テスト勉強にたとえると、練習問題とまったく同じ問題が本番に出たら、答えを丸暗記しているだけでも満点がとれてしまいます。本当に力がついたかは、<strong>練習していない問題</strong> で確かめる必要があります。</p>
+
+<p>そこで、データを</p>
+
+<ul>
+  <li><strong>学習用データ</strong>：<code class="language-plaintext highlighter-rouge">fit</code> に使う（練習問題）</li>
+  <li><strong>テスト用データ</strong>：正解率を測るのに使う（本番のテスト）</li>
+</ul>
+
+<p>の2つに分けます。</p>
+
+<h3 id="データを増やす">データを増やす</h3>
+
+<p>6人では少なすぎるので、200人分のデータを作ります。本当のデータの代わりに、理系の生徒は数学が高め、文系の生徒は国語が高めになるように、乱数で作ります。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ml <span class="nv">$ </span><span class="nb">touch </span>data.rb
 </code></pre></div></div>
 
-<p>たくさんの gem が一緒にインストールされるので、少し時間がかかります。</p>
+<p>data.rb</p>
 
-<h3 id="ファイルを作る">ファイルを作る</h3>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ml <span class="nv">$ </span><span class="nb">touch </span>knn_rumale.rb
-</code></pre></div></div>
-
-<p>knn_rumale.rb</p>
-
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">require</span> <span class="s2">"rumale"</span>
-
-<span class="c1"># 点数（数学, 国語）</span>
-<span class="n">x</span> <span class="o">=</span> <span class="no">Numo</span><span class="o">::</span><span class="no">DFloat</span><span class="p">[</span>
-  <span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">40</span><span class="p">],</span>
-  <span class="p">[</span><span class="mi">80</span><span class="p">,</span> <span class="mi">55</span><span class="p">],</span>
-  <span class="p">[</span><span class="mi">70</span><span class="p">,</span> <span class="mi">35</span><span class="p">],</span>
-  <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">85</span><span class="p">],</span>
-  <span class="p">[</span><span class="mi">55</span><span class="p">,</span> <span class="mi">75</span><span class="p">],</span>
-  <span class="p">[</span><span class="mi">35</span><span class="p">,</span> <span class="mi">60</span><span class="p">]</span>
-<span class="p">]</span>
-
-<span class="c1"># 答え（理系なら1・文系なら0）</span>
-<span class="n">y</span> <span class="o">=</span> <span class="no">Numo</span><span class="o">::</span><span class="no">Int32</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
-
-<span class="n">model</span> <span class="o">=</span> <span class="no">Rumale</span><span class="o">::</span><span class="no">NearestNeighbors</span><span class="o">::</span><span class="no">KNeighborsClassifier</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="ss">n_neighbors: </span><span class="mi">3</span><span class="p">)</span>
-<span class="n">model</span><span class="p">.</span><span class="nf">fit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
-
-<span class="n">new_students</span> <span class="o">=</span> <span class="no">Numo</span><span class="o">::</span><span class="no">DFloat</span><span class="p">[</span>
-  <span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">],</span>
-  <span class="p">[</span><span class="mi">75</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span>
-<span class="p">]</span>
-<span class="nb">p</span> <span class="n">model</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">new_students</span><span class="p">)</span>
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># 生徒のデータを作る（数学, 国語, 理系なら1・文系なら0）</span>
+<span class="k">def</span> <span class="nf">make_students</span>
+  <span class="n">rng</span> <span class="o">=</span> <span class="no">Random</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+  <span class="n">rikei</span> <span class="o">=</span> <span class="no">Array</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span> <span class="p">{</span> <span class="p">[</span><span class="n">rng</span><span class="p">.</span><span class="nf">rand</span><span class="p">(</span><span class="mi">40</span><span class="o">..</span><span class="mi">95</span><span class="p">),</span> <span class="n">rng</span><span class="p">.</span><span class="nf">rand</span><span class="p">(</span><span class="mi">25</span><span class="o">..</span><span class="mi">80</span><span class="p">),</span> <span class="mi">1</span><span class="p">]</span> <span class="p">}</span>
+  <span class="n">bunkei</span> <span class="o">=</span> <span class="no">Array</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span> <span class="p">{</span> <span class="p">[</span><span class="n">rng</span><span class="p">.</span><span class="nf">rand</span><span class="p">(</span><span class="mi">25</span><span class="o">..</span><span class="mi">80</span><span class="p">),</span> <span class="n">rng</span><span class="p">.</span><span class="nf">rand</span><span class="p">(</span><span class="mi">40</span><span class="o">..</span><span class="mi">95</span><span class="p">),</span> <span class="mi">0</span><span class="p">]</span> <span class="p">}</span>
+  <span class="n">rikei</span> <span class="o">+</span> <span class="n">bunkei</span>
+<span class="k">end</span>
 </code></pre></div></div>
 
 <ul>
-  <li>機械学習では、データ（問題）を <code class="language-plaintext highlighter-rouge">x</code>、答えを <code class="language-plaintext highlighter-rouge">y</code> と書くことが多いです。</li>
-  <li>Rumale では、答えを「理系」「文系」のような文字ではなく、<code class="language-plaintext highlighter-rouge">1</code>・<code class="language-plaintext highlighter-rouge">0</code> のような数字で渡します。</li>
-  <li><code class="language-plaintext highlighter-rouge">n_neighbors: 3</code> が、k近傍法の <strong>k</strong>（何人選ぶか）です。</li>
+  <li><code class="language-plaintext highlighter-rouge">Random.new(1)</code> のように数字（シード）を決めておくと、何回実行しても同じ乱数になります。結果を比べやすくするためです。</li>
+  <li>理系と文系で点数の範囲が重なっている部分があるので、点数だけでは見分けにくい生徒もいます。</li>
 </ul>
 
-<h3 id="学習と予測">学習と予測</h3>
+<h3 id="分けて正解率を測る">分けて、正解率を測る</h3>
 
-<p>機械学習のライブラリは、どの手法でもだいたい次の2ステップで使います。</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ml <span class="nv">$ </span><span class="nb">touch </span>evaluate.rb
+</code></pre></div></div>
 
-<table>
-  <thead>
-    <tr>
-      <th>メソッド</th>
-      <th>意味</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">fit(x, y)</code></td>
-      <td>データと答えを渡して <strong>学習</strong> させる</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">predict(x)</code></td>
-      <td>新しいデータについて <strong>予測</strong> させる</td>
-    </tr>
-  </tbody>
-</table>
+<p>evaluate.rb</p>
 
-<p>k近傍法の「学習」は、データを覚えておくだけです。予測のときに、覚えたデータとの距離を測っています。</p>
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">require</span> <span class="s2">"rumale"</span>
+<span class="nb">require_relative</span> <span class="s2">"data"</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="n">make_students</span>
+<span class="n">x</span> <span class="o">=</span> <span class="no">Numo</span><span class="o">::</span><span class="no">DFloat</span><span class="p">[</span><span class="o">*</span><span class="n">students</span><span class="p">.</span><span class="nf">map</span> <span class="p">{</span> <span class="o">|</span><span class="n">student</span><span class="o">|</span> <span class="n">student</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="p">}]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="no">Numo</span><span class="o">::</span><span class="no">Int32</span><span class="p">[</span><span class="o">*</span><span class="n">students</span><span class="p">.</span><span class="nf">map</span> <span class="p">{</span> <span class="o">|</span><span class="n">student</span><span class="o">|</span> <span class="n">student</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="p">}]</span>
+
+<span class="c1"># 7割を学習用、3割をテスト用に分ける</span>
+<span class="n">x_train</span><span class="p">,</span> <span class="n">x_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="no">Rumale</span><span class="o">::</span><span class="no">ModelSelection</span><span class="p">.</span><span class="nf">train_test_split</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="ss">test_size: </span><span class="mf">0.3</span><span class="p">,</span> <span class="ss">random_seed: </span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">p</span> <span class="n">x_train</span><span class="p">.</span><span class="nf">shape</span>
+<span class="nb">p</span> <span class="n">x_test</span><span class="p">.</span><span class="nf">shape</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="no">Rumale</span><span class="o">::</span><span class="no">NearestNeighbors</span><span class="o">::</span><span class="no">KNeighborsClassifier</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="ss">n_neighbors: </span><span class="mi">3</span><span class="p">)</span>
+<span class="n">model</span><span class="p">.</span><span class="nf">fit</span><span class="p">(</span><span class="n">x_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="nb">puts</span> <span class="s2">"テスト用データの正解率: </span><span class="si">#{</span><span class="n">model</span><span class="p">.</span><span class="nf">score</span><span class="p">(</span><span class="n">x_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">).</span><span class="nf">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+</code></pre></div></div>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">train_test_split</code> は、データをランダムに混ぜてから、学習用とテスト用に分けます。</li>
+  <li><code class="language-plaintext highlighter-rouge">score</code> は、予測して正解と比べ、当たった割合（<strong>正解率</strong>）を返します。</li>
+</ul>
 
 <h3 id="ファイルの実行">ファイルの実行</h3>
 
 <p>bash</p>
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ml $ ruby knn_rumale.rb
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ml $ ruby evaluate.rb
 </code></pre></div></div>
 
 <h3 id="結果">結果</h3>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Numo::Int32#shape=[2]
-[0, 1]
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[140, 2]
+[60, 2]
+テスト用データの正解率: 0.767
 </code></pre></div></div>
 
-<p>1人目（60点・60点）は <code class="language-plaintext highlighter-rouge">0</code>（文系）、2人目（75点・50点）は <code class="language-plaintext highlighter-rouge">1</code>（理系）と予測される。前のセクションで自分で書いたコードと同じ結果になる。</p>
+<p>140人で学習し、残りの60人で確かめると、約77%当たる。</p>
 
 <h4 id="ここで試したいこと">*ここで試したいこと</h4>
 
 <ul>
-  <li><code class="language-plaintext highlighter-rouge">n_neighbors</code> を <code class="language-plaintext highlighter-rouge">1</code> や <code class="language-plaintext highlighter-rouge">5</code> に変えて、予測が変わるか確認する。</li>
-  <li>新しい生徒を何人か追加して、まとめて予測してみる。</li>
+  <li><code class="language-plaintext highlighter-rouge">test_size</code> を <code class="language-plaintext highlighter-rouge">0.5</code> にして、正解率がどう変わるか確認する。</li>
+  <li><code class="language-plaintext highlighter-rouge">random_seed</code> を変えて、分け方が変わると正解率も変わるか確認する。</li>
+  <li>学習用データ（<code class="language-plaintext highlighter-rouge">x_train, y_train</code>）で <code class="language-plaintext highlighter-rouge">score</code> を測ると、どうなるか確認する。（次のセクションで扱います）</li>
 </ul>
 
     </div>
