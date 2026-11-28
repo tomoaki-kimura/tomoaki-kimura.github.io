@@ -20,7 +20,7 @@ main.rb
 ```ruby
 (略)
 body = {
-  model: "qwen2.5:3b",
+  model: "gemma3:1b",
   messages: [
     { role: "system", content: "あなたは小学生に教える先生です。やさしい言葉で、短く答えてください。" },
     { role: "user", content: "Rubyってどんなプログラミング言語？" }
@@ -79,7 +79,7 @@ require "json"
 uri = URI("http://localhost:11434/api/chat")
 
 body = {
-  model: "qwen2.5:3b",
+  model: "gemma3:1b",
   messages: [
     { role: "system", content: "あなたは小学生に教える先生です。やさしい言葉で、短く答えてください。" },
     { role: "user", content: "Rubyってどんなプログラミング言語？" }

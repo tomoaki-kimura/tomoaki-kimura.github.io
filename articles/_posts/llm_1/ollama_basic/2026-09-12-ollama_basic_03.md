@@ -36,7 +36,7 @@ require "json"
 uri = URI("http://localhost:11434/api/chat")
 
 body = {
-  model: "qwen2.5:3b",
+  model: "gemma3:1b",
   messages: [
     { role: "user", content: "Rubyってどんなプログラミング言語？3行で教えて。" }
   ],
@@ -83,5 +83,5 @@ pp data
 #### *ここで試したいこと
 
 - `content` の質問文を変えてみる。
-- `model` を `gemma3:1b` に変えてみる。
+- （メモリに余裕がある人）`qwen2.5:3b` をダウンロード済みなら、`model` を `qwen2.5:3b` に変えてみる。
 - Ollama を止めた状態で実行すると、どんなエラーになるか確認する。
