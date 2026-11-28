@@ -412,6 +412,22 @@
         
       
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
         
     </ul>
   </li>
@@ -478,21 +494,23 @@
 
 <h3 id="モデルをダウンロードする">モデルをダウンロードする</h3>
 
-<p>Ollama 自体には LLM は入っていないので、使うモデルをダウンロードします。ここでは日本語もある程度扱える <code class="language-plaintext highlighter-rouge">qwen2.5:3b</code>（約2GB）を使います。</p>
+<p>Ollama 自体には LLM は入っていないので、使うモデルをダウンロードします。ここでは軽くて日本語もある程度扱える <code class="language-plaintext highlighter-rouge">gemma3:1b</code>（約800MB）を使います。</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>ollama pull qwen2.5:3b
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>ollama pull gemma3:1b
 </code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">:1b</code> の部分はモデルの大きさを表すタグです。<code class="language-plaintext highlighter-rouge">ollama pull gemma3</code> のようにタグを付けずに実行すると、より大きい <code class="language-plaintext highlighter-rouge">gemma3:4b</code>（約3.3GB）がダウンロードされます。メモリ 8GB のパソコンでは動作が止まることもあるので、必ず <code class="language-plaintext highlighter-rouge">:1b</code> まで付けてください。</p>
 
 <p>ダウンロードが終わったら、手元にあるモデルを確認します。</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>ollama list
 NAME          ID              SIZE      MODIFIED
-qwen2.5:3b    ...             1.9 GB    ...
+gemma3:1b     ...             815 MB    ...
 </code></pre></div></div>
 
 <h3 id="会話してみる">会話してみる</h3>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>ollama run qwen2.5:3b
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>ollama run gemma3:1b
 <span class="o">&gt;&gt;&gt;</span> こんにちは。あなたは誰ですか？
 </code></pre></div></div>
 
@@ -505,11 +523,11 @@ qwen2.5:3b    ...             1.9 GB    ...
 
 <p>自分のパソコンの中だけで、LLMが文章を生成して返してくれる。</p>
 
-<h3 id="動きが重いときは">動きが重いときは</h3>
+<h3 id="メモリに余裕があるときは">メモリに余裕があるときは</h3>
 
-<p>メモリが少ないパソコンでは、さらに小さいモデルを使います。</p>
+<p>メモリが 16GB 以上あるパソコンなら、少し大きいモデルも試せます。<code class="language-plaintext highlighter-rouge">qwen2.5:3b</code>（約2GB）は、<code class="language-plaintext highlighter-rouge">gemma3:1b</code> より回答が少し賢くなる代わりに、動作が重くなります。</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>ollama run gemma3:1b
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>ollama run qwen2.5:3b
 </code></pre></div></div>
 
 <p>使わなくなったモデルは <code class="language-plaintext highlighter-rouge">ollama rm モデル名</code> で削除できます。</p>
@@ -519,7 +537,7 @@ qwen2.5:3b    ...             1.9 GB    ...
 <ul>
   <li>同じ質問を何度かしてみて、毎回同じ回答になるか確認する。</li>
   <li>計算問題や、最近のニュースについて聞いてみて、どんなことが苦手か調べる。</li>
-  <li><code class="language-plaintext highlighter-rouge">qwen2.5:3b</code> と <code class="language-plaintext highlighter-rouge">gemma3:1b</code> で同じ質問をして、回答を比べる。</li>
+  <li>（メモリに余裕がある人）<code class="language-plaintext highlighter-rouge">gemma3:1b</code> と <code class="language-plaintext highlighter-rouge">qwen2.5:3b</code> で同じ質問をして、回答の内容と速さを比べる。</li>
 </ul>
 
     </div>
@@ -543,8 +561,8 @@ qwen2.5:3b    ...             1.9 GB    ...
 
     </div>
     
-<div class="courses-data hidden" data-courses='[{"course":"basic","title":"べーシックコース","parts":["スクラッチ","Ruby(1)"]},{"course":"standard","title":"スタンダードコース","parts":["開発環境(1)","開発環境(2)","Ruby(1)","Ruby2D(1)","Ruby(2)","Ruby2D(2)"]},{"course":"advance","title":"アドバンスコース","parts":["開発環境(1)","開発環境(2)","Ruby(1)","Ruby2D(1)","Ruby(2)","Ruby2D(2)","HTML/CSS","Bootstrap","Git/GitHub","Jekyll","SQL(1)","sinatra","JavaScript(1)","WebAssembly","LLM(1)"]},{"course":"professional","title":"プロフェッショナル","parts":["開発環境(1)"]}]'></div>
-<div class="curriculums-data hidden" data-curriculums='[{"title":"スクラッチ","icon":"lo-scratch-line","part":"scratch","contents":[{"title":"迷路ゲーム","chapter":"meiro"},{"title":"ジャンプゲーム","chapter":"jump_game"},{"title":"ヘビゲーム","chapter":"hebi"}]},{"title":"開発環境(1)","icon":"ri-computer-line","part":"development_environment_1","contents":[{"title":"VSCode","chapter":"vs_code"},{"title":"Git","chapter":"git"}]},{"title":"開発環境(2)","icon":"ri-computer-line","part":"development_environment_2","contents":[{"title":"WSL","chapter":"wsl"},{"title":"asdf","chapter":"asdf"}]},{"title":"Ruby(1)","icon":"lo-ruby-line","part":"ruby_1","contents":[{"title":"ruby基礎","chapter":"ruby_basic"},{"title":"RubyGems","chapter":"ruby_gems"}]},{"title":"Ruby2D(1)","icon":"lo-ruby-line","part":"ruby2d_1","contents":[{"title":"基礎","chapter":"ruby2d_basic"},{"title":"川下りゲーム","chapter":"river"},{"title":"ヘビゲーム","chapter":"hebi"}]},{"title":"Ruby(2)","icon":"lo-ruby-line","part":"ruby_2","contents":[{"title":"Ruby応用","chapter":"ruby_advance"}]},{"title":"Ruby2D(2)","icon":"lo-ruby-line","part":"ruby2d_2","contents":[{"title":"ブロックくずし","chapter":"blocks"},{"title":"シューティングゲーム","chapter":"shooting"},{"title":"ブロックパズル","chapter":"block_puzzle"}]},{"title":"HTML/CSS","icon":"ri-html5-line","part":"html_css","contents":[{"title":"HTML","chapter":"html"},{"title":"CSS","chapter":"css"},{"title":"webサイト","chapter":"my_site"}]},{"title":"Bootstrap","icon":"ri-layout-line","part":"bootstrap","contents":[{"title":"Bootstrap基礎","chapter":"bootstrap_basic"},{"title":"コーポレートサイト制作","chapter":"corporate_site"}]},{"title":"Git/GitHub","icon":"ri-github-line","part":"git_github","contents":[{"title":"Git基礎","chapter":"git_basic"},{"title":"GitHubの使い方","chapter":"github_basic"},{"title":"GitHub Pagesで公開","chapter":"github_pages"}]},{"title":"Jekyll","icon":"lo-jekyll-line","part":"jekyll","contents":[{"title":"ブログサイト","chapter":"blog"},{"title":"webサイトのリプレイス","chapter":"replace"},{"title":"GitHub Actionsで自動デプロイ","chapter":"github_actions"}]},{"title":"SQL(1)","icon":"ri-database-2-line","part":"sql_1","contents":[{"title":"SQLite","chapter":"sqlite"},{"title":"コーポサイトのデータをSQLで触る","chapter":"corporate_site"}]},{"title":"sinatra","icon":"lo-sinatra-line","part":"sinatra","contents":[{"title":"Sinatra基礎","chapter":"sinatra_basic"},{"title":"コーポサイトをSinatraでリプレイス","chapter":"corporate_site"}]},{"title":"JavaScript(1)","icon":"ri-javascript-line","part":"javescript_1","contents":[{"title":"JavaScript基礎","chapter":"java_script_basic"},{"title":"シングルページ","chapter":"single_page"}]},{"title":"CSS","icon":"ri-css3-line","part":"css","contents":[{"title":"２カラムデザイン","chapter":"two_column"},{"title":"パネルデザイン","chapter":"panel"},{"title":"フォーム","chapter":"form"},{"title":"レスポンシブデザイン","chapter":"response"}]},{"title":"Rspec(1)","icon":"lo-ruby-line","part":"rspec_1"},{"title":"WebAssembly","icon":"lo-ruby-line","part":"wasm","contents":[{"title":"WASMビルド","chapter":"wasm_basic"},{"title":"ヘビゲームをWASM公開する","chapter":"wasm_hebi"},{"title":"ブロックパズルをWASM公開する","chapter":"wasm_block_puzzle"}]},{"title":"LLM(1)","icon":"ri-robot-line","part":"llm_1","contents":[{"title":"ローカルLLM入門","chapter":"ollama_basic"},{"title":"チャットアプリを作る","chapter":"llm_chat"}]},{"title":"RubyOnRails(1)","icon":"lo-rails-line","part":"ruby_on_rails_1","contents":[{"title":"タスクリスト","chapter":"tasklist"},{"title":"SNS","chapter":"link"}]},{"title":"JavaScript(2)","icon":"ri-javascript-line","part":"javescript_2","contents":[{"title":"TypeScript","chapter":"link"},{"title":"Stimulus","chapter":"stimulus"}]},{"title":"SQL(2)","icon":"ri-database-2-line","part":"sql_2","contents":[{"title":"PostgreSQL","chapter":"link"}]},{"title":"設計","icon":"ri-file-line","part":"app_design","contents":[{"title":"企画書","chapter":"kikaku"},{"title":"画面遷移図","chapter":"senizu"},{"title":"画面詳細図","chapter":"shousai"},{"title":"ER図","chapter":"er"},{"title":"テーブル設計書","chapter":"teble"},{"title":"URL設計書","chapter":"url"},{"title":"要件定義書","chapter":"youken"}]},{"title":"RubyOnRails(2)","icon":"lo-rails-line","part":"ruby_on_rails_2","contents":[{"title":"ECサイト","chapter":"tasklist"}]},{"title":"本番環境(1)","icon":"ri-server-line","part":"production_environment_1","contents":[{"title":"AWS","chapter":"link"}]},{"title":"卒業制作","icon":"ri-layout-5-line","part":"total_test","contents":[{"title":"企画","chapter":"kikaku"},{"title":"設計","chapter":"sekkei"},{"title":"制作","chapter":"seisaku"},{"title":"デプロイ","chapter":"deploy"}]},{"title":"本番環境(2)","icon":"ri-server-line","part":"production_environment_2","contents":[{"title":"ドメイン","chapter":"link"},{"title":"SSL","chapter":"link"},{"title":"自動デプロイ","chapter":"link"}]}]'></div>
+<div class="courses-data hidden" data-courses='[{"course":"basic","title":"べーシックコース","parts":["スクラッチ","Ruby(1)"]},{"course":"standard","title":"スタンダードコース","parts":["開発環境(1)","開発環境(2)","Ruby(1)","Ruby2D(1)","Ruby(2)","Ruby2D(2)"]},{"course":"advance","title":"アドバンスコース","parts":["開発環境(1)","開発環境(2)","Ruby(1)","Ruby2D(1)","Ruby(2)","Ruby2D(2)","HTML/CSS","Bootstrap","Git/GitHub","Jekyll","SQL(1)","sinatra","JavaScript(1)","WebAssembly","LLM(1)","機械学習(1)"]},{"course":"professional","title":"プロフェッショナル","parts":["開発環境(1)"]}]'></div>
+<div class="curriculums-data hidden" data-curriculums='[{"title":"スクラッチ","icon":"lo-scratch-line","part":"scratch","contents":[{"title":"迷路ゲーム","chapter":"meiro"},{"title":"ジャンプゲーム","chapter":"jump_game"},{"title":"ヘビゲーム","chapter":"hebi"}]},{"title":"開発環境(1)","icon":"ri-computer-line","part":"development_environment_1","contents":[{"title":"VSCode","chapter":"vs_code"},{"title":"Git","chapter":"git"}]},{"title":"開発環境(2)","icon":"ri-computer-line","part":"development_environment_2","contents":[{"title":"WSL","chapter":"wsl"},{"title":"asdf","chapter":"asdf"}]},{"title":"Ruby(1)","icon":"lo-ruby-line","part":"ruby_1","contents":[{"title":"ruby基礎","chapter":"ruby_basic"},{"title":"RubyGems","chapter":"ruby_gems"}]},{"title":"Ruby2D(1)","icon":"lo-ruby-line","part":"ruby2d_1","contents":[{"title":"基礎","chapter":"ruby2d_basic"},{"title":"川下りゲーム","chapter":"river"},{"title":"ヘビゲーム","chapter":"hebi"}]},{"title":"Ruby(2)","icon":"lo-ruby-line","part":"ruby_2","contents":[{"title":"Ruby応用","chapter":"ruby_advance"}]},{"title":"Ruby2D(2)","icon":"lo-ruby-line","part":"ruby2d_2","contents":[{"title":"ブロックくずし","chapter":"blocks"},{"title":"シューティングゲーム","chapter":"shooting"},{"title":"ブロックパズル","chapter":"block_puzzle"}]},{"title":"HTML/CSS","icon":"ri-html5-line","part":"html_css","contents":[{"title":"HTML","chapter":"html"},{"title":"CSS","chapter":"css"},{"title":"webサイト","chapter":"my_site"}]},{"title":"Bootstrap","icon":"ri-layout-line","part":"bootstrap","contents":[{"title":"Bootstrap基礎","chapter":"bootstrap_basic"},{"title":"コーポレートサイト制作","chapter":"corporate_site"}]},{"title":"Git/GitHub","icon":"ri-github-line","part":"git_github","contents":[{"title":"Git基礎","chapter":"git_basic"},{"title":"GitHubの使い方","chapter":"github_basic"},{"title":"GitHub Pagesで公開","chapter":"github_pages"}]},{"title":"Jekyll","icon":"lo-jekyll-line","part":"jekyll","contents":[{"title":"ブログサイト","chapter":"blog"},{"title":"webサイトのリプレイス","chapter":"replace"},{"title":"GitHub Actionsで自動デプロイ","chapter":"github_actions"}]},{"title":"SQL(1)","icon":"ri-database-2-line","part":"sql_1","contents":[{"title":"SQLite","chapter":"sqlite"},{"title":"コーポサイトのデータをSQLで触る","chapter":"corporate_site"}]},{"title":"sinatra","icon":"lo-sinatra-line","part":"sinatra","contents":[{"title":"Sinatra基礎","chapter":"sinatra_basic"},{"title":"コーポサイトをSinatraでリプレイス","chapter":"corporate_site"}]},{"title":"JavaScript(1)","icon":"ri-javascript-line","part":"javescript_1","contents":[{"title":"JavaScript基礎","chapter":"java_script_basic"},{"title":"シングルページ","chapter":"single_page"}]},{"title":"CSS","icon":"ri-css3-line","part":"css","contents":[{"title":"２カラムデザイン","chapter":"two_column"},{"title":"パネルデザイン","chapter":"panel"},{"title":"フォーム","chapter":"form"},{"title":"レスポンシブデザイン","chapter":"response"}]},{"title":"Rspec(1)","icon":"lo-ruby-line","part":"rspec_1"},{"title":"WebAssembly","icon":"lo-ruby-line","part":"wasm","contents":[{"title":"WASMビルド","chapter":"wasm_basic"},{"title":"ヘビゲームをWASM公開する","chapter":"wasm_hebi"},{"title":"ブロックパズルをWASM公開する","chapter":"wasm_block_puzzle"}]},{"title":"LLM(1)","icon":"ri-robot-line","part":"llm_1","contents":[{"title":"ローカルLLM入門","chapter":"ollama_basic"},{"title":"チャットアプリを作る","chapter":"llm_chat"}]},{"title":"機械学習(1)","icon":"ri-function-line","part":"ml_1","contents":[{"title":"ベクトルと行列","chapter":"vector_matrix"},{"title":"機械学習の基礎","chapter":"knn"}]},{"title":"RubyOnRails(1)","icon":"lo-rails-line","part":"ruby_on_rails_1","contents":[{"title":"タスクリスト","chapter":"tasklist"},{"title":"SNS","chapter":"link"}]},{"title":"JavaScript(2)","icon":"ri-javascript-line","part":"javescript_2","contents":[{"title":"TypeScript","chapter":"link"},{"title":"Stimulus","chapter":"stimulus"}]},{"title":"SQL(2)","icon":"ri-database-2-line","part":"sql_2","contents":[{"title":"PostgreSQL","chapter":"link"}]},{"title":"設計","icon":"ri-file-line","part":"app_design","contents":[{"title":"企画書","chapter":"kikaku"},{"title":"画面遷移図","chapter":"senizu"},{"title":"画面詳細図","chapter":"shousai"},{"title":"ER図","chapter":"er"},{"title":"テーブル設計書","chapter":"teble"},{"title":"URL設計書","chapter":"url"},{"title":"要件定義書","chapter":"youken"}]},{"title":"RubyOnRails(2)","icon":"lo-rails-line","part":"ruby_on_rails_2","contents":[{"title":"ECサイト","chapter":"tasklist"}]},{"title":"本番環境(1)","icon":"ri-server-line","part":"production_environment_1","contents":[{"title":"AWS","chapter":"link"}]},{"title":"卒業制作","icon":"ri-layout-5-line","part":"total_test","contents":[{"title":"企画","chapter":"kikaku"},{"title":"設計","chapter":"sekkei"},{"title":"制作","chapter":"seisaku"},{"title":"デプロイ","chapter":"deploy"}]},{"title":"本番環境(2)","icon":"ri-server-line","part":"production_environment_2","contents":[{"title":"ドメイン","chapter":"link"},{"title":"SSL","chapter":"link"},{"title":"自動デプロイ","chapter":"link"}]}]'></div>
 
 <script>
   const COURSES_DATA = JSON.parse(document.querySelector('.courses-data').dataset.courses)
