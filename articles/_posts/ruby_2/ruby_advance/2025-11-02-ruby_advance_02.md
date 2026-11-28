@@ -55,7 +55,7 @@ irb(main):013> party.map { |c| c.name }
 
 クラスメソッドの中で `self` はそのクラス自身（`Character`）を指すので、`self.new(name)` は `Character.new(name)` と同じ意味になります。
 
-実際のブロック崩しでも、`Block` クラスにこのパターンが使われていました。
+この後のRuby2D(2)で作るブロック崩しでも、`Block` クラスでこのパターンを使います。
 
 ```ruby
 class Block < Rectangle

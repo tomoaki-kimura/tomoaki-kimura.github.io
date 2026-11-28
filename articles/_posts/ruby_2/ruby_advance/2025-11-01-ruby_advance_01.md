@@ -81,7 +81,7 @@ irb(main):012> taro.hp
 
 `attr_accessor :name, :hp` を書くだけで、`taro.name`（読み取り）と `taro.name = "..."`（書き込み）の両方ができるようになります。
 
-実際のシューティングゲームでも、`Fighter` クラスで以下のように使われていました。
+この後のRuby2D(2)で作るシューティングゲームでも、`Fighter` クラスで以下のように使います。
 
 ```ruby
 class Fighter < Sprite
