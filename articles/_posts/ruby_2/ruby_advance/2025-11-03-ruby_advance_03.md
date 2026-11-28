@@ -11,9 +11,9 @@ description: class A < Bで既存のクラスの機能を引き継ぐ継承と�
 
 ## {{ page.section_title }}
 
-### すでに継承を使っていた
+### 継承とは
 
-`class Fighter < Sprite` や `class Block < Rectangle` のように、ここまでのRuby2Dのゲームでは、実はずっと継承を使っていました。`Sprite` や `Rectangle` はRuby2Dが用意したクラスで、それを引き継いだ自分だけのクラスを作っていたのです。
+Ruby2D(1)では `Rectangle.new` や `Circle.new` のように、Ruby2Dが用意したクラスをそのまま使ってきました。この後のRuby2D(2)では、`class Fighter < Sprite` や `class Block < Rectangle` のように、Ruby2Dのクラスを引き継いだ自分だけのクラスを作ってゲームを組み立てていきます。この「引き継ぐ」しくみが継承です。
 
 ### class A < B で継承する
 
@@ -78,7 +78,7 @@ irb(main):006> end
 
 `super(name)` は「親クラス（`Animal`）の `initialize` を、同じ引数 `name` で呼び出す」という意味です。これで `@name = name` の処理は親クラスに任せつつ、`Dog` 独自の `@tail_wagging` を追加できます。
 
-実際の `Fighter` クラスでも、同じパターンが使われていました。
+Ruby2D(2)のシューティングゲームで作る `Fighter` クラスでも、同じパターンを使います。
 
 ```ruby
 class Fighter < Sprite
