@@ -590,7 +590,97 @@
 <div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">set</span> <span class="ss">width: </span><span class="mi">800</span><span class="p">,</span> <span class="ss">height: </span><span class="mi">600</span>
 </code></pre></div></div>
 
-<h3 id="blockクラスを作る">Blockクラスを作る</h3>
+<h3 id="ステップ1ブロックを1つだけ置く">ステップ1：ブロックを1つだけ置く</h3>
+
+<p>いきなり全部並べず、まずはブロックを1つだけ表示してみます。</p>
+
+<p>app/block.rb</p>
+
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">Block</span> <span class="o">&lt;</span> <span class="no">Rectangle</span>
+  <span class="k">def</span> <span class="nf">initialize</span>
+    <span class="k">super</span><span class="p">(</span><span class="ss">width: </span><span class="mi">80</span><span class="p">,</span> <span class="ss">height: </span><span class="mi">25</span><span class="p">)</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">x</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">width</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">height</span> <span class="o">*</span> <span class="mi">2</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div></div>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Rectangle</code> を継承しているので、<code class="language-plaintext highlighter-rouge">Block.new</code> だけで四角形が画面に出ます</li>
+  <li><code class="language-plaintext highlighter-rouge">x</code> は左に半ブロック分（40px）、<code class="language-plaintext highlighter-rouge">y</code> は上に2ブロック分（50px）の余白をとっています</li>
+</ul>
+
+<p>main.rb（<code class="language-plaintext highlighter-rouge">require_relative</code> と生成を追加）</p>
+
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">require_relative</span> <span class="s2">"app/block"</span>
+
+<span class="n">block</span> <span class="o">=</span> <span class="no">Block</span><span class="p">.</span><span class="nf">new</span>
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ruby2d/blocks <span class="nv">$ </span>ruby main.rb
+</code></pre></div></div>
+
+<p>画面左上に白いブロックが1つ表示されればOKです。</p>
+
+<h3 id="ステップ2横に1行並べるcol列">ステップ2：横に1行並べる（Col＝列）</h3>
+
+<p>次に、ブロックを横に9個並べて <strong>1行</strong> を作ります。
+ブロックを作る処理は <code class="language-plaintext highlighter-rouge">Block</code> クラスの中に <strong>クラスメソッド</strong> としてまとめます。</p>
+
+<p>app/block.rb</p>
+
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">Block</span> <span class="o">&lt;</span> <span class="no">Rectangle</span>
+  <span class="k">def</span> <span class="nf">initialize</span>
+    <span class="k">super</span><span class="p">(</span><span class="ss">width: </span><span class="mi">80</span><span class="p">,</span> <span class="ss">height: </span><span class="mi">25</span><span class="p">)</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">x</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">width</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">height</span> <span class="o">*</span> <span class="mi">2</span>
+  <span class="k">end</span>
+
+  <span class="k">def</span> <span class="nc">self</span><span class="o">.</span><span class="nf">set_blocks</span>
+    <span class="mi">9</span><span class="p">.</span><span class="nf">times</span><span class="p">.</span><span class="nf">map</span> <span class="k">do</span> <span class="o">|</span><span class="n">c</span><span class="o">|</span>
+      <span class="n">block</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">new</span>
+      <span class="n">block</span><span class="p">.</span><span class="nf">color</span> <span class="o">=</span> <span class="s2">"red"</span>
+      <span class="n">block</span><span class="p">.</span><span class="nf">x</span> <span class="o">+=</span> <span class="n">block</span><span class="p">.</span><span class="nf">width</span> <span class="o">*</span> <span class="n">c</span>
+      <span class="n">block</span><span class="p">.</span><span class="nf">width</span>  <span class="o">-=</span> <span class="mi">1</span>
+      <span class="n">block</span><span class="p">.</span><span class="nf">height</span> <span class="o">-=</span> <span class="mi">1</span>
+      <span class="n">block</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div></div>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">def self.set_blocks</code> — <code class="language-plaintext highlighter-rouge">Block.set_blocks</code> のようにクラスから直接呼べるクラスメソッドです。メソッド内の <code class="language-plaintext highlighter-rouge">self.new</code> は <code class="language-plaintext highlighter-rouge">Block.new</code> と同じ意味です</li>
+  <li><code class="language-plaintext highlighter-rouge">9.times.map do |c|</code> — <code class="language-plaintext highlighter-rouge">c</code> には <code class="language-plaintext highlighter-rouge">0, 1, 2, ... 8</code> が順に入ります。<code class="language-plaintext highlighter-rouge">c</code> は <strong>列（Column）</strong> の番号です</li>
+  <li><code class="language-plaintext highlighter-rouge">block.x += block.width * c</code> — 列番号 × ブロック幅だけ右にずらします
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">c = 0</code> → 40, <code class="language-plaintext highlighter-rouge">c = 1</code> → 120, <code class="language-plaintext highlighter-rouge">c = 2</code> → 200 …</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">block.width -= 1</code> / <code class="language-plaintext highlighter-rouge">block.height -= 1</code> — 1ピクセル小さくして、ブロック同士の隙間を作ります</li>
+  <li>最後の <code class="language-plaintext highlighter-rouge">block</code> が <code class="language-plaintext highlighter-rouge">map</code> の戻り値になるので、<code class="language-plaintext highlighter-rouge">set_blocks</code> は <strong>9個のブロックの配列</strong> を返します</li>
+</ul>
+
+<p>main.rb（ステップ1の <code class="language-plaintext highlighter-rouge">block = Block.new</code> を書き換え）</p>
+
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">blocks</span> <span class="o">=</span> <span class="no">Block</span><span class="p">.</span><span class="nf">set_blocks</span>
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ruby2d/blocks <span class="nv">$ </span>ruby main.rb
+</code></pre></div></div>
+
+<p>赤いブロックが横一列に9個並べばOKです。</p>
+
+<h4 id="ここで試したいこと">*ここで試したいこと</h4>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">9.times</code> を <code class="language-plaintext highlighter-rouge">5.times</code> にすると列が減ることを確認しよう。</li>
+  <li><code class="language-plaintext highlighter-rouge">p blocks.size</code> を main.rb に書いて、配列の要素数が 9 になっていることを確認しよう。</li>
+</ul>
+
+<h3 id="ステップ3色ごとに行を増やすrow行">ステップ3：色ごとに行を増やす（Row＝行）</h3>
+
+<p>1行が並んだら、今度はこれを <strong>縦に7行</strong> 重ねます。行ごとに色を変えたいので、色のリストを定数として用意します。</p>
 
 <p>app/block.rb</p>
 
@@ -627,21 +717,27 @@
 <span class="k">end</span>
 </code></pre></div></div>
 
+<p>ステップ2からの変更点は次のとおりです。</p>
+
 <ul>
-  <li><code class="language-plaintext highlighter-rouge">BLOCK_COLORS</code> — クラス定数です。<code class="language-plaintext highlighter-rouge">%w(...)</code> で文字列の配列を作ります</li>
-  <li><code class="language-plaintext highlighter-rouge">self.set_blocks</code> — <code class="language-plaintext highlighter-rouge">Block.set_blocks</code> のように呼ぶクラスメソッドです</li>
-  <li><code class="language-plaintext highlighter-rouge">BLOCK_COLORS.map.with_index(0)</code> — 色のインデックスを行番号 <code class="language-plaintext highlighter-rouge">r</code> として使います</li>
-  <li><code class="language-plaintext highlighter-rouge">block.width -= 1</code> — ブロック間に1ピクセルの隙間を作ります</li>
+  <li><code class="language-plaintext highlighter-rouge">BLOCK_COLORS</code> — クラス定数です。<code class="language-plaintext highlighter-rouge">%w(...)</code> で文字列の配列を作ります。7色なので <strong>7行</strong> になります</li>
+  <li><code class="language-plaintext highlighter-rouge">BLOCK_COLORS.map.with_index(0) do |color, r|</code> — ステップ2の「1行を作る処理」をこのブロックで包みます
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">color</code> には色の名前、<code class="language-plaintext highlighter-rouge">r</code> には <code class="language-plaintext highlighter-rouge">0, 1, 2, ... 6</code> が入ります。<code class="language-plaintext highlighter-rouge">r</code> は <strong>行（Row）</strong> の番号です</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">block.color = color</code> — <code class="language-plaintext highlighter-rouge">"red"</code> 固定だった色を、行ごとの色に変えます</li>
+  <li><code class="language-plaintext highlighter-rouge">block.y += block.height * r</code> — 行番号 × ブロック高さだけ下にずらします（<code class="language-plaintext highlighter-rouge">x</code> と <code class="language-plaintext highlighter-rouge">c</code> の関係と同じ考え方です）</li>
+  <li><code class="language-plaintext highlighter-rouge">.flatten</code> — 外側の <code class="language-plaintext highlighter-rouge">map</code> は「1行分の配列」を7つ集めた <strong>二重配列</strong> を返します。<code class="language-plaintext highlighter-rouge">flatten</code> で1つの配列（63個）に平らにします</li>
 </ul>
 
-<h3 id="mainrb-に追加する">main.rb に追加する</h3>
-
-<p>main.rb</p>
-
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">require_relative</span> <span class="s2">"app/block"</span>
-
-<span class="n">blocks</span> <span class="o">=</span> <span class="no">Block</span><span class="p">.</span><span class="nf">set_blocks</span>
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># flatten 前</span>
+<span class="p">[[</span><span class="n">赤</span><span class="p">,</span> <span class="n">赤</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="p">[</span><span class="n">橙</span><span class="p">,</span> <span class="n">橙</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span>  <span class="c1"># 7個の配列</span>
+<span class="c1"># flatten 後</span>
+<span class="p">[</span><span class="n">赤</span><span class="p">,</span> <span class="n">赤</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="n">橙</span><span class="p">,</span> <span class="n">橙</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="n">紫</span><span class="p">]</span>       <span class="c1"># 63個のブロック</span>
 </code></pre></div></div>
+
+<p>main.rb は変更ありません。</p>
 
 <h3 id="ファイルの実行">ファイルの実行</h3>
 
@@ -652,11 +748,11 @@
 
 <p>7色×9列のブロックが画面上部に並ぶ。まだボールは当たっても貫通する。</p>
 
-<h4 id="ここで試したいこと">*ここで試したいこと</h4>
+<h4 id="ここで試したいこと-1">*ここで試したいこと</h4>
 
 <ul>
   <li><code class="language-plaintext highlighter-rouge">BLOCK_COLORS</code> から色を1つ削ると行が減ることを確認しよう。</li>
-  <li><code class="language-plaintext highlighter-rouge">9.times</code> を <code class="language-plaintext highlighter-rouge">5.times</code> にすると列が減ることを確認しよう。</li>
+  <li><code class="language-plaintext highlighter-rouge">.flatten</code> を外して <code class="language-plaintext highlighter-rouge">p blocks.size</code> を表示し、7 になる（行の数しか数えられない）ことを確認しよう。</li>
   <li><code class="language-plaintext highlighter-rouge">Block::BLOCK_COLORS</code> と書いてターミナルで <code class="language-plaintext highlighter-rouge">p</code> してみよう（定数の参照方法）。</li>
 </ul>
 
