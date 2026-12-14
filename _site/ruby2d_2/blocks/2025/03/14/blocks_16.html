@@ -566,7 +566,7 @@
           このセクションで学ぶ内容:
         
       </p>
-      ライフの概念を追加し、ボールが落ちるたびにライフが減るようにします。
+      ボールにライフを持たせ、ボールが落ちるたびにライフが減るようにします。
     </div>
     
   </div>
@@ -576,87 +576,71 @@
     <div class="markdown-body">
       <h2 id="ライフと落下">ライフと落下</h2>
 
-<h3 id="ライフ変数とテキストを作る">ライフ変数とテキストを作る</h3>
+<h3 id="ライフをどこに持たせるか">ライフをどこに持たせるか</h3>
 
-<p>main.rb（<code class="language-plaintext highlighter-rouge">score_text</code> の下に追加）</p>
+<p>ライフは「ボールが落ちたとき」に減ります。ボールが落ちたかどうかを判定しているのは <code class="language-plaintext highlighter-rouge">Ball</code> クラスの <code class="language-plaintext highlighter-rouge">fall_down</code> です。</p>
 
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">life</span> <span class="o">=</span> <span class="mi">3</span>
-<span class="n">life_text</span> <span class="o">=</span> <span class="no">Text</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="s2">"Life: 3"</span><span class="p">,</span> <span class="ss">x: </span><span class="mi">10</span><span class="p">,</span> <span class="ss">y: </span><span class="mi">35</span><span class="p">,</span> <span class="ss">size: </span><span class="mi">20</span><span class="p">)</span>
+<p>もし <code class="language-plaintext highlighter-rouge">main.rb</code> に <code class="language-plaintext highlighter-rouge">life = 3</code> という変数を作っても、<code class="language-plaintext highlighter-rouge">Ball</code> クラスのメソッドの中からはその変数が見えません（<code class="language-plaintext highlighter-rouge">main.rb</code> のローカル変数は、クラスの中では使えません）。</p>
+
+<p>そこで、ライフを <code class="language-plaintext highlighter-rouge">Ball</code> のインスタンスに持たせます。こうすると、</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Ball</code> の中では <code class="language-plaintext highlighter-rouge">self.life</code> で読み書きできる</li>
+  <li><code class="language-plaintext highlighter-rouge">main.rb</code> からは <code class="language-plaintext highlighter-rouge">ball.life</code> で読み出せる</li>
+</ul>
+
+<p>ので、両方から同じライフを扱えるようになります。</p>
+
+<h3 id="ball-に-life-を追加する">Ball に life を追加する</h3>
+
+<p>app/ball.rb（<code class="language-plaintext highlighter-rouge">attr_accessor</code> と <code class="language-plaintext highlighter-rouge">initialize</code> を更新）</p>
+
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">attr_accessor</span> <span class="ss">:x_flag</span><span class="p">,</span> <span class="ss">:y_flag</span><span class="p">,</span> <span class="ss">:speed</span><span class="p">,</span> <span class="ss">:is_move</span><span class="p">,</span> <span class="ss">:life</span>
+
+<span class="k">def</span> <span class="nf">initialize</span>
+  <span class="k">super</span><span class="p">(</span><span class="ss">radius: </span><span class="mi">10</span><span class="p">)</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">speed</span>   <span class="o">=</span> <span class="mi">5</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">x_flag</span>  <span class="o">=</span> <span class="kp">true</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">y_flag</span>  <span class="o">=</span> <span class="kp">false</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">is_move</span> <span class="o">=</span> <span class="kp">false</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">life</span>    <span class="o">=</span> <span class="mi">3</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">x</span> <span class="o">=</span> <span class="no">Window</span><span class="p">.</span><span class="nf">width</span> <span class="o">/</span> <span class="mi">2</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">=</span> <span class="no">Window</span><span class="p">.</span><span class="nf">height</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="k">end</span>
 </code></pre></div></div>
 
 <h3 id="落下時にライフを減らす">落下時にライフを減らす</h3>
 
-<p><code class="language-plaintext highlighter-rouge">Ball#fall_down</code> がライフを減らせるように、<code class="language-plaintext highlighter-rouge">life</code> を渡します。</p>
+<p>app/ball.rb（<code class="language-plaintext highlighter-rouge">fall_down</code> を更新）</p>
+
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">fall_down</span>
+  <span class="k">if</span> <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">&gt;</span> <span class="no">Window</span><span class="p">.</span><span class="nf">height</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">life</span>   <span class="o">-=</span> <span class="mi">1</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">is_move</span> <span class="o">=</span> <span class="kp">false</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">x_flag</span>  <span class="o">=</span> <span class="kp">true</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">y_flag</span>  <span class="o">=</span> <span class="kp">false</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">fall_down</code> は <code class="language-plaintext highlighter-rouge">Ball</code> のメソッドなので、自分自身のライフを <code class="language-plaintext highlighter-rouge">self.life -= 1</code> で減らせます。<code class="language-plaintext highlighter-rouge">move</code> の引数を増やす必要はありません。</p>
+
+<h3 id="ライフを表示する">ライフを表示する</h3>
+
+<p>main.rb（<code class="language-plaintext highlighter-rouge">score_text</code> の下に追加）</p>
+
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">life_text</span> <span class="o">=</span> <span class="no">Text</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="s2">"Life: </span><span class="si">#{</span><span class="n">ball</span><span class="p">.</span><span class="nf">life</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="ss">x: </span><span class="mi">10</span><span class="p">,</span> <span class="ss">y: </span><span class="mi">35</span><span class="p">,</span> <span class="ss">size: </span><span class="mi">20</span><span class="p">)</span>
+</code></pre></div></div>
 
 <p>main.rb（<code class="language-plaintext highlighter-rouge">update do</code> を更新）</p>
 
 <div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">update</span> <span class="k">do</span>
-  <span class="n">ball</span><span class="p">.</span><span class="nf">move</span><span class="p">(</span><span class="n">bar</span><span class="p">,</span> <span class="n">life</span><span class="p">)</span>
+  <span class="n">ball</span><span class="p">.</span><span class="nf">move</span><span class="p">(</span><span class="n">bar</span><span class="p">)</span>
   <span class="n">score</span> <span class="o">+=</span> <span class="no">Block</span><span class="p">.</span><span class="nf">broken_by</span><span class="p">(</span><span class="n">ball</span><span class="p">,</span> <span class="n">blocks</span><span class="p">)</span>
   <span class="n">score_text</span><span class="p">.</span><span class="nf">text</span> <span class="o">=</span> <span class="s2">"Score: </span><span class="si">#{</span><span class="n">score</span><span class="si">}</span><span class="s2">"</span>
-  <span class="n">life_text</span><span class="p">.</span><span class="nf">text</span>  <span class="o">=</span> <span class="s2">"Life: </span><span class="si">#{</span><span class="n">life</span><span class="si">}</span><span class="s2">"</span>
+  <span class="n">life_text</span><span class="p">.</span><span class="nf">text</span>  <span class="o">=</span> <span class="s2">"Life: </span><span class="si">#{</span><span class="n">ball</span><span class="p">.</span><span class="nf">life</span><span class="si">}</span><span class="s2">"</span>
 <span class="k">end</span>
 </code></pre></div></div>
-
-<h3 id="ballmove-と-fall_down-を更新する">Ball#move と fall_down を更新する</h3>
-
-<p>app/ball.rb（<code class="language-plaintext highlighter-rouge">move</code> の引数と <code class="language-plaintext highlighter-rouge">fall_down</code> 呼び出しを更新）</p>
-
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">move</span><span class="p">(</span><span class="n">bar</span><span class="p">,</span> <span class="n">life</span><span class="p">)</span>
-  <span class="k">if</span> <span class="nb">self</span><span class="p">.</span><span class="nf">is_move</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">x</span> <span class="o">+=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">x_flag</span> <span class="p">?</span> <span class="nb">self</span><span class="p">.</span><span class="nf">speed</span> <span class="p">:</span> <span class="o">-</span><span class="nb">self</span><span class="p">.</span><span class="nf">speed</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">+=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">y_flag</span> <span class="p">?</span> <span class="nb">self</span><span class="p">.</span><span class="nf">speed</span> <span class="p">:</span> <span class="o">-</span><span class="nb">self</span><span class="p">.</span><span class="nf">speed</span>
-    <span class="n">reflect_wall</span>
-    <span class="n">refrect</span><span class="p">(</span><span class="n">bar</span><span class="p">)</span>
-    <span class="n">fall_down</span><span class="p">(</span><span class="n">life</span><span class="p">)</span>
-  <span class="k">else</span>
-    <span class="n">follow</span><span class="p">(</span><span class="n">bar</span><span class="p">)</span>
-  <span class="k">end</span>
-<span class="k">end</span>
-</code></pre></div></div>
-
-<p>app/ball.rb（<code class="language-plaintext highlighter-rouge">fall_down</code> を更新）</p>
-
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">fall_down</span><span class="p">(</span><span class="n">life</span><span class="p">)</span>
-  <span class="k">if</span> <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">&gt;</span> <span class="no">Window</span><span class="p">.</span><span class="nf">height</span>
-    <span class="n">life</span> <span class="o">-=</span> <span class="mi">1</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">is_move</span> <span class="o">=</span> <span class="kp">false</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">x_flag</span>  <span class="o">=</span> <span class="kp">true</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">y_flag</span>  <span class="o">=</span> <span class="kp">false</span>
-  <span class="k">end</span>
-<span class="k">end</span>
-</code></pre></div></div>
-
-<p>ただし、このままでは <code class="language-plaintext highlighter-rouge">life -= 1</code> が <code class="language-plaintext highlighter-rouge">main.rb</code> 側の変数を変えません。Ruby では数値は参照ではなく値渡しになるためです。</p>
-
-<h3 id="life-を配列で渡す">life を配列で渡す</h3>
-
-<p>値渡しの問題を回避するため、<code class="language-plaintext highlighter-rouge">life</code> を1要素の配列にします。</p>
-
-<p>main.rb（変数の変更）</p>
-
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">life</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">]</span>
-<span class="n">life_text</span> <span class="o">=</span> <span class="no">Text</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="s2">"Life: </span><span class="si">#{</span><span class="n">life</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="ss">x: </span><span class="mi">10</span><span class="p">,</span> <span class="ss">y: </span><span class="mi">35</span><span class="p">,</span> <span class="ss">size: </span><span class="mi">20</span><span class="p">)</span>
-</code></pre></div></div>
-
-<p>main.rb（<code class="language-plaintext highlighter-rouge">update do</code> の表示を更新）</p>
-
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">life_text</span><span class="p">.</span><span class="nf">text</span> <span class="o">=</span> <span class="s2">"Life: </span><span class="si">#{</span><span class="n">life</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
-</code></pre></div></div>
-
-<p>app/ball.rb（<code class="language-plaintext highlighter-rouge">fall_down</code> を更新）</p>
-
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">fall_down</span><span class="p">(</span><span class="n">life</span><span class="p">)</span>
-  <span class="k">if</span> <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">&gt;</span> <span class="no">Window</span><span class="p">.</span><span class="nf">height</span>
-    <span class="n">life</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">is_move</span> <span class="o">=</span> <span class="kp">false</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">x_flag</span>  <span class="o">=</span> <span class="kp">true</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">y_flag</span>  <span class="o">=</span> <span class="kp">false</span>
-  <span class="k">end</span>
-<span class="k">end</span>
-</code></pre></div></div>
-
-<p><code class="language-plaintext highlighter-rouge">life[0]</code> を変えると <code class="language-plaintext highlighter-rouge">main.rb</code> 側の配列の中身も変わるため、ライフが正しく減るようになります。</p>
 
 <h3 id="ファイルの実行">ファイルの実行</h3>
 
@@ -670,7 +654,7 @@
 <h4 id="ここで試したいこと">*ここで試したいこと</h4>
 
 <ul>
-  <li>初期ライフを <code class="language-plaintext highlighter-rouge">[5]</code> に変えてみよう。</li>
+  <li><code class="language-plaintext highlighter-rouge">initialize</code> の <code class="language-plaintext highlighter-rouge">self.life = 3</code> を <code class="language-plaintext highlighter-rouge">5</code> に変えてみよう。</li>
   <li>ライフが0になるまで落とし続けて、値が正しく減ることを確認しよう。</li>
 </ul>
 
@@ -678,23 +662,24 @@
 
 <p>app/ball.rb（変更部分のみ）</p>
 
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">move</span><span class="p">(</span><span class="n">bar</span><span class="p">,</span> <span class="n">life</span><span class="p">)</span>
-  <span class="k">if</span> <span class="nb">self</span><span class="p">.</span><span class="nf">is_move</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">x</span> <span class="o">+=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">x_flag</span> <span class="p">?</span> <span class="nb">self</span><span class="p">.</span><span class="nf">speed</span> <span class="p">:</span> <span class="o">-</span><span class="nb">self</span><span class="p">.</span><span class="nf">speed</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">+=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">y_flag</span> <span class="p">?</span> <span class="nb">self</span><span class="p">.</span><span class="nf">speed</span> <span class="p">:</span> <span class="o">-</span><span class="nb">self</span><span class="p">.</span><span class="nf">speed</span>
-    <span class="n">reflect_wall</span>
-    <span class="n">refrect</span><span class="p">(</span><span class="n">bar</span><span class="p">)</span>
-    <span class="n">fall_down</span><span class="p">(</span><span class="n">life</span><span class="p">)</span>
-  <span class="k">else</span>
-    <span class="n">follow</span><span class="p">(</span><span class="n">bar</span><span class="p">)</span>
-  <span class="k">end</span>
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">attr_accessor</span> <span class="ss">:x_flag</span><span class="p">,</span> <span class="ss">:y_flag</span><span class="p">,</span> <span class="ss">:speed</span><span class="p">,</span> <span class="ss">:is_move</span><span class="p">,</span> <span class="ss">:life</span>
+
+<span class="k">def</span> <span class="nf">initialize</span>
+  <span class="k">super</span><span class="p">(</span><span class="ss">radius: </span><span class="mi">10</span><span class="p">)</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">speed</span>   <span class="o">=</span> <span class="mi">5</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">x_flag</span>  <span class="o">=</span> <span class="kp">true</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">y_flag</span>  <span class="o">=</span> <span class="kp">false</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">is_move</span> <span class="o">=</span> <span class="kp">false</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">life</span>    <span class="o">=</span> <span class="mi">3</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">x</span> <span class="o">=</span> <span class="no">Window</span><span class="p">.</span><span class="nf">width</span> <span class="o">/</span> <span class="mi">2</span>
+  <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">=</span> <span class="no">Window</span><span class="p">.</span><span class="nf">height</span> <span class="o">/</span> <span class="mi">2</span>
 <span class="k">end</span>
 
 <span class="c1"># private の中</span>
 
-<span class="k">def</span> <span class="nf">fall_down</span><span class="p">(</span><span class="n">life</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">fall_down</span>
   <span class="k">if</span> <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">&gt;</span> <span class="no">Window</span><span class="p">.</span><span class="nf">height</span>
-    <span class="n">life</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">life</span>   <span class="o">-=</span> <span class="mi">1</span>
     <span class="nb">self</span><span class="p">.</span><span class="nf">is_move</span> <span class="o">=</span> <span class="kp">false</span>
     <span class="nb">self</span><span class="p">.</span><span class="nf">x_flag</span>  <span class="o">=</span> <span class="kp">true</span>
     <span class="nb">self</span><span class="p">.</span><span class="nf">y_flag</span>  <span class="o">=</span> <span class="kp">false</span>
@@ -715,9 +700,8 @@
 <span class="n">ball</span>   <span class="o">=</span> <span class="no">Ball</span><span class="p">.</span><span class="nf">new</span>
 <span class="n">blocks</span> <span class="o">=</span> <span class="no">Block</span><span class="p">.</span><span class="nf">set_blocks</span>
 <span class="n">score</span>  <span class="o">=</span> <span class="mi">0</span>
-<span class="n">life</span>   <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">]</span>
 <span class="n">score_text</span> <span class="o">=</span> <span class="no">Text</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="s2">"Score: 0"</span><span class="p">,</span> <span class="ss">x: </span><span class="mi">10</span><span class="p">,</span> <span class="ss">y: </span><span class="mi">10</span><span class="p">,</span> <span class="ss">size: </span><span class="mi">20</span><span class="p">)</span>
-<span class="n">life_text</span>  <span class="o">=</span> <span class="no">Text</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="s2">"Life: 3"</span><span class="p">,</span>  <span class="ss">x: </span><span class="mi">10</span><span class="p">,</span> <span class="ss">y: </span><span class="mi">35</span><span class="p">,</span> <span class="ss">size: </span><span class="mi">20</span><span class="p">)</span>
+<span class="n">life_text</span>  <span class="o">=</span> <span class="no">Text</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="s2">"Life: </span><span class="si">#{</span><span class="n">ball</span><span class="p">.</span><span class="nf">life</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="ss">x: </span><span class="mi">10</span><span class="p">,</span> <span class="ss">y: </span><span class="mi">35</span><span class="p">,</span> <span class="ss">size: </span><span class="mi">20</span><span class="p">)</span>
 
 <span class="n">on</span> <span class="ss">:key</span> <span class="k">do</span> <span class="o">|</span><span class="n">event</span><span class="o">|</span>
   <span class="n">bar</span><span class="p">.</span><span class="nf">move</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
@@ -730,10 +714,10 @@
 <span class="k">end</span>
 
 <span class="n">update</span> <span class="k">do</span>
-  <span class="n">ball</span><span class="p">.</span><span class="nf">move</span><span class="p">(</span><span class="n">bar</span><span class="p">,</span> <span class="n">life</span><span class="p">)</span>
+  <span class="n">ball</span><span class="p">.</span><span class="nf">move</span><span class="p">(</span><span class="n">bar</span><span class="p">)</span>
   <span class="n">score</span> <span class="o">+=</span> <span class="no">Block</span><span class="p">.</span><span class="nf">broken_by</span><span class="p">(</span><span class="n">ball</span><span class="p">,</span> <span class="n">blocks</span><span class="p">)</span>
   <span class="n">score_text</span><span class="p">.</span><span class="nf">text</span> <span class="o">=</span> <span class="s2">"Score: </span><span class="si">#{</span><span class="n">score</span><span class="si">}</span><span class="s2">"</span>
-  <span class="n">life_text</span><span class="p">.</span><span class="nf">text</span>  <span class="o">=</span> <span class="s2">"Life: </span><span class="si">#{</span><span class="n">life</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+  <span class="n">life_text</span><span class="p">.</span><span class="nf">text</span>  <span class="o">=</span> <span class="s2">"Life: </span><span class="si">#{</span><span class="n">ball</span><span class="p">.</span><span class="nf">life</span><span class="si">}</span><span class="s2">"</span>
 <span class="k">end</span>
 
 <span class="n">show</span>
