@@ -592,15 +592,17 @@
 
 <p>発射のたびにランダムな速さにすると難易度が変わります。</p>
 
-<p>main.rb（<code class="language-plaintext highlighter-rouge">on :key_down</code> を更新）</p>
+<p>main.rb（<code class="language-plaintext highlighter-rouge">on :key_down</code> の中の <code class="language-plaintext highlighter-rouge">space</code> の部分に1行追加）</p>
 
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">on</span> <span class="ss">:key_down</span> <span class="k">do</span> <span class="o">|</span><span class="n">event</span><span class="o">|</span>
-  <span class="k">if</span> <span class="n">event</span><span class="p">.</span><span class="nf">key</span> <span class="o">==</span> <span class="s2">"space"</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">ball</span><span class="p">.</span><span class="nf">is_move</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">game_over</span>
-    <span class="n">ball</span><span class="p">.</span><span class="nf">speed</span>   <span class="o">=</span> <span class="nb">rand</span><span class="p">(</span><span class="mi">3</span><span class="o">..</span><span class="mi">8</span><span class="p">)</span>
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="k">if</span> <span class="n">event</span><span class="p">.</span><span class="nf">key</span> <span class="o">==</span> <span class="s2">"space"</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">ball</span><span class="p">.</span><span class="nf">is_move</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">game_over</span>
+    <span class="n">ball</span><span class="p">.</span><span class="nf">speed</span>   <span class="o">=</span> <span class="nb">rand</span><span class="p">(</span><span class="mi">3</span><span class="o">..</span><span class="mi">8</span><span class="p">)</span>   <span class="c1"># ← この1行を追加</span>
     <span class="n">ball</span><span class="p">.</span><span class="nf">is_move</span> <span class="o">=</span> <span class="kp">true</span>
   <span class="k">end</span>
-<span class="k">end</span>
 </code></pre></div></div>
+
+<blockquote>
+  <p><code class="language-plaintext highlighter-rouge">on :key_down</code> 全体を書き換えるのではなく、<code class="language-plaintext highlighter-rouge">space</code> の <code class="language-plaintext highlighter-rouge">if</code> の中に1行足すだけです。<code class="language-plaintext highlighter-rouge">r</code> キーのリスタート処理はそのまま残しておきましょう。</p>
+</blockquote>
 
 <h4 id="2-行ごとに得点を変える">2. 行ごとに得点を変える</h4>
 

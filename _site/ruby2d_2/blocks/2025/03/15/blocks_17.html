@@ -658,10 +658,12 @@
 
   <span class="k">if</span> <span class="n">event</span><span class="p">.</span><span class="nf">key</span> <span class="o">==</span> <span class="s2">"r"</span> <span class="o">&amp;&amp;</span> <span class="n">game_over</span>
     <span class="n">game_over</span><span class="p">.</span><span class="nf">remove</span>
+    <span class="n">bar</span><span class="p">.</span><span class="nf">remove</span>
     <span class="n">ball</span><span class="p">.</span><span class="nf">remove</span>
     <span class="n">blocks</span><span class="p">.</span><span class="nf">each</span><span class="p">(</span><span class="o">&amp;</span><span class="ss">:remove</span><span class="p">)</span>
 
     <span class="n">game_over</span> <span class="o">=</span> <span class="kp">nil</span>
+    <span class="n">bar</span>       <span class="o">=</span> <span class="no">Bar</span><span class="p">.</span><span class="nf">new</span>
     <span class="n">ball</span>      <span class="o">=</span> <span class="no">Ball</span><span class="p">.</span><span class="nf">new</span>
     <span class="n">blocks</span>    <span class="o">=</span> <span class="no">Block</span><span class="p">.</span><span class="nf">set_blocks</span>
     <span class="n">score</span>     <span class="o">=</span> <span class="mi">0</span>
@@ -672,9 +674,10 @@
 </code></pre></div></div>
 
 <ul>
-  <li>新しく作り直す前に、古い <code class="language-plaintext highlighter-rouge">ball</code> と残っている <code class="language-plaintext highlighter-rouge">blocks</code> を <code class="language-plaintext highlighter-rouge">remove</code> で画面から消します。消さずに <code class="language-plaintext highlighter-rouge">Ball.new</code> すると、古いボールやブロックが画面に残ったままになります</li>
+  <li>新しく作り直す前に、古い <code class="language-plaintext highlighter-rouge">bar</code>・<code class="language-plaintext highlighter-rouge">ball</code> と残っている <code class="language-plaintext highlighter-rouge">blocks</code> を <code class="language-plaintext highlighter-rouge">remove</code> で画面から消します。消さずに <code class="language-plaintext highlighter-rouge">Ball.new</code> すると、古いボールやブロックが画面に残ったままになります</li>
+  <li><code class="language-plaintext highlighter-rouge">bar</code> も <code class="language-plaintext highlighter-rouge">Bar.new</code> で作り直すので、バーが画面中央の初期位置に戻ります</li>
   <li>ライフは <code class="language-plaintext highlighter-rouge">Ball</code> が持っているので、<code class="language-plaintext highlighter-rouge">Ball.new</code> で作り直すとライフも3に戻ります</li>
-  <li><code class="language-plaintext highlighter-rouge">on :key_down do ... end</code> のブロックの中から、外側の変数（<code class="language-plaintext highlighter-rouge">ball</code>・<code class="language-plaintext highlighter-rouge">blocks</code>・<code class="language-plaintext highlighter-rouge">score</code> など）に代入し直すことができます。そのため次のフレームからは <code class="language-plaintext highlighter-rouge">update do</code> も新しいボールやブロックを使います</li>
+  <li><code class="language-plaintext highlighter-rouge">on :key_down do ... end</code> のブロックの中から、外側の変数（<code class="language-plaintext highlighter-rouge">bar</code>・<code class="language-plaintext highlighter-rouge">ball</code>・<code class="language-plaintext highlighter-rouge">blocks</code>・<code class="language-plaintext highlighter-rouge">score</code> など）に代入し直すことができます。そのため次のフレームからは <code class="language-plaintext highlighter-rouge">update do</code> も新しいボールやブロックを使います</li>
 </ul>
 
 <h3 id="ファイルの実行">ファイルの実行</h3>
@@ -684,7 +687,7 @@
 
 <h3 id="結果">結果</h3>
 
-<p>ライフが0になると「GAME OVER」が表示され、ボールが発射できなくなる。R キーを押すとブロック・スコア・ライフが元に戻り、再スタートできる。</p>
+<p>ライフが0になると「GAME OVER」が表示され、ボールが発射できなくなる。R キーを押すとバー・ブロック・スコア・ライフが元に戻り、再スタートできる。</p>
 
 <h4 id="ここで試したいこと">*ここで試したいこと</h4>
 
@@ -742,10 +745,12 @@
 
   <span class="k">if</span> <span class="n">event</span><span class="p">.</span><span class="nf">key</span> <span class="o">==</span> <span class="s2">"r"</span> <span class="o">&amp;&amp;</span> <span class="n">game_over</span>
     <span class="n">game_over</span><span class="p">.</span><span class="nf">remove</span>
+    <span class="n">bar</span><span class="p">.</span><span class="nf">remove</span>
     <span class="n">ball</span><span class="p">.</span><span class="nf">remove</span>
     <span class="n">blocks</span><span class="p">.</span><span class="nf">each</span><span class="p">(</span><span class="o">&amp;</span><span class="ss">:remove</span><span class="p">)</span>
 
     <span class="n">game_over</span> <span class="o">=</span> <span class="kp">nil</span>
+    <span class="n">bar</span>       <span class="o">=</span> <span class="no">Bar</span><span class="p">.</span><span class="nf">new</span>
     <span class="n">ball</span>      <span class="o">=</span> <span class="no">Ball</span><span class="p">.</span><span class="nf">new</span>
     <span class="n">blocks</span>    <span class="o">=</span> <span class="no">Block</span><span class="p">.</span><span class="nf">set_blocks</span>
     <span class="n">score</span>     <span class="o">=</span> <span class="mi">0</span>
