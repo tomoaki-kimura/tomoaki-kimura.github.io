@@ -600,14 +600,14 @@
   <span class="k">def</span> <span class="nf">initialize</span>
     <span class="k">super</span><span class="p">(</span><span class="ss">width: </span><span class="mi">80</span><span class="p">,</span> <span class="ss">height: </span><span class="mi">25</span><span class="p">)</span>
     <span class="nb">self</span><span class="p">.</span><span class="nf">x</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">width</span> <span class="o">/</span> <span class="mi">2</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">height</span> <span class="o">*</span> <span class="mi">2</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">height</span> <span class="o">*</span> <span class="mi">3</span>
   <span class="k">end</span>
 <span class="k">end</span>
 </code></pre></div></div>
 
 <ul>
   <li><code class="language-plaintext highlighter-rouge">Rectangle</code> を継承しているので、<code class="language-plaintext highlighter-rouge">Block.new</code> だけで四角形が画面に出ます</li>
-  <li><code class="language-plaintext highlighter-rouge">x</code> は左に半ブロック分（40px）、<code class="language-plaintext highlighter-rouge">y</code> は上に2ブロック分（50px）の余白をとっています</li>
+  <li><code class="language-plaintext highlighter-rouge">x</code> は左に半ブロック分（40px）、<code class="language-plaintext highlighter-rouge">y</code> は上に3ブロック分（75px）の余白をとっています。あとでスコアやライフを表示するスペースです</li>
 </ul>
 
 <p>main.rb（<code class="language-plaintext highlighter-rouge">require_relative</code> と生成を追加）</p>
@@ -633,7 +633,7 @@
   <span class="k">def</span> <span class="nf">initialize</span>
     <span class="k">super</span><span class="p">(</span><span class="ss">width: </span><span class="mi">80</span><span class="p">,</span> <span class="ss">height: </span><span class="mi">25</span><span class="p">)</span>
     <span class="nb">self</span><span class="p">.</span><span class="nf">x</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">width</span> <span class="o">/</span> <span class="mi">2</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">height</span> <span class="o">*</span> <span class="mi">2</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">height</span> <span class="o">*</span> <span class="mi">3</span>
   <span class="k">end</span>
 
   <span class="k">def</span> <span class="nc">self</span><span class="o">.</span><span class="nf">set_blocks</span>
@@ -698,7 +698,7 @@
   <span class="k">def</span> <span class="nf">initialize</span>
     <span class="k">super</span><span class="p">(</span><span class="ss">width: </span><span class="mi">80</span><span class="p">,</span> <span class="ss">height: </span><span class="mi">25</span><span class="p">)</span>
     <span class="nb">self</span><span class="p">.</span><span class="nf">x</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">width</span> <span class="o">/</span> <span class="mi">2</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">height</span> <span class="o">*</span> <span class="mi">2</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">height</span> <span class="o">*</span> <span class="mi">3</span>
   <span class="k">end</span>
 
   <span class="k">def</span> <span class="nc">self</span><span class="o">.</span><span class="nf">set_blocks</span>
@@ -774,7 +774,7 @@
   <span class="k">def</span> <span class="nf">initialize</span>
     <span class="k">super</span><span class="p">(</span><span class="ss">width: </span><span class="mi">80</span><span class="p">,</span> <span class="ss">height: </span><span class="mi">25</span><span class="p">)</span>
     <span class="nb">self</span><span class="p">.</span><span class="nf">x</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">width</span> <span class="o">/</span> <span class="mi">2</span>
-    <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">height</span> <span class="o">*</span> <span class="mi">2</span>
+    <span class="nb">self</span><span class="p">.</span><span class="nf">y</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">height</span> <span class="o">*</span> <span class="mi">3</span>
   <span class="k">end</span>
 
   <span class="k">def</span> <span class="nc">self</span><span class="o">.</span><span class="nf">set_blocks</span>
