@@ -16,12 +16,34 @@ description: URLごとに返す内容を変える「ルーティング」と、U
 「どの URL にアクセスされたら、何を返すか」を決めることを**ルーティング**と言います。
 前のページの `get "/" do 〜 end` も1つのルーティングです。
 
+### 自動で読み込み直す（reloader）
+
+前のページでは、app.rb を書き換えるたびに `Ctrl + C` → `ruby app.rb` で再起動していました。このページからは何度も app.rb を書き換えるので、**保存するだけで反映される**ようにしておきます。
+
+`sinatra-contrib` という gem をインストールします。Sinatra に便利な機能を追加する gem です。
+
+```bash
+hello_sinatra $ gem install sinatra-contrib
+```
+
+app.rb の先頭に1行足します。
+
+```ruby
+require "sinatra"
+require "sinatra/reloader"
+```
+
+`require "sinatra/reloader"` を書くと、アクセスがあるたびに app.rb が変わっていないか確認し、変わっていれば読み込み直してくれます。
+
+この1行を足した後に**一度だけ**再起動すれば、それ以降は app.rb を保存してブラウザを再読み込みするだけで変更が反映されます。
+
 ### ページを増やす
 
 app.rb
 
 ```ruby
 require "sinatra"
+require "sinatra/reloader"
 
 get "/" do
   "トップページです"
@@ -36,7 +58,7 @@ get "/contact" do
 end
 ```
 
-サーバーを再起動して、以下の URL をそれぞれ開いてみます。
+保存したら、以下の URL をそれぞれ開いてみます。
 
 - `http://localhost:4567/`
 - `http://localhost:4567/about`
@@ -82,6 +104,7 @@ app.rb 全体
 
 ```ruby
 require "sinatra"
+require "sinatra/reloader"
 
 get "/" do
   "トップページです"

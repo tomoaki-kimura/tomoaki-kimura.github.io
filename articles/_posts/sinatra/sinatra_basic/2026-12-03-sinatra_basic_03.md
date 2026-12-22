@@ -58,6 +58,7 @@ app.rb
 
 ```ruby
 require "sinatra"
+require "sinatra/reloader"
 
 get "/" do
   erb :index
@@ -66,7 +67,9 @@ end
 
 `erb :index` は「`views/index.erb` を HTML にして返す」という意味です。拡張子 `.erb` は書きません。
 
-再起動して `http://localhost:4567` を開くと、HTML のページが表示されます。
+`http://localhost:4567` を開くと、HTML のページが表示されます。
+
+ERB ファイルは、アクセスのたびに Sinatra が読み直しています。そのため reloader がなくても、ERB を書き換えたときは保存してブラウザを再読み込みするだけで反映されます。
 
 ### Ruby の値を HTML に埋め込む
 
@@ -154,6 +157,7 @@ app.rb
 
 ```ruby
 require "sinatra"
+require "sinatra/reloader"
 
 get "/" do
   @title = "トップページ"
