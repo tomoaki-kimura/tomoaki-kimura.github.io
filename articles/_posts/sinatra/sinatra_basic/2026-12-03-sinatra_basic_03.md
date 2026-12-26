@@ -185,6 +185,8 @@ hello_sinatra/
 
 どちらのページにもナビゲーションが表示され、リンクでページを行き来できる。
 
+<img src="/assets/images/posts/sinatra/sinatra_basic_0004.jpg" alt="ナビゲーションと果物のリストが表示されたトップページの画像" class="w-full md:w-md">
+
 #### *ここで試したいこと
 
 - `/contact` のページを追加して、ナビゲーションにもリンクを足してみよう。

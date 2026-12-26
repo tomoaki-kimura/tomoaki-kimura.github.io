@@ -136,6 +136,10 @@ public のファイルは、アクセスのたびにそのまま読み込んで�
 - ナビゲーションの背景が黒になり、見出しの色が変わる
 - 「このサイトについて」のページに画像が表示される
 
+<img src="/assets/images/posts/sinatra/sinatra_basic_0005.jpg" alt="CSSが効いたトップページの画像" class="w-full md:w-md">
+
+<img src="/assets/images/posts/sinatra/sinatra_basic_0006.jpg" alt="ロゴ画像が表示されたこのサイトについてページの画像" class="w-full md:w-md">
+
 うまく表示されないときは、ブラウザで `http://localhost:4567/css/style.css` を直接開いてみましょう。CSS の中身が表示されればファイルの場所は合っています。「Sinatra doesn’t know this ditty.」と出る場合は、ファイルの場所か名前が間違っています。
 
 #### *ここで試したいこと

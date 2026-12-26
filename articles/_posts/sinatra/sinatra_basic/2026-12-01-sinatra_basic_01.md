@@ -105,6 +105,8 @@ hello_sinatra $ ruby app.rb
 
 ブラウザに `Hello Sinatra!` と表示される。
 
+<img src="/assets/images/posts/sinatra/sinatra_basic_0001.jpg" alt="ブラウザにHello Sinatra!と表示された画像" class="w-full md:w-md">
+
 ### サーバーを止める
 
 ターミナルで `Ctrl + C` を押すとサーバーが止まります。
