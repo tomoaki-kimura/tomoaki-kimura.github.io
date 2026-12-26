@@ -556,6 +556,10 @@
 
 <p>存在しない URL（例：<code class="language-plaintext highlighter-rouge">http://localhost:4567/hoge</code>）を開くと、Sinatra が「Sinatra doesn’t know this ditty.」というエラーページを表示します。これは「そのルーティングは書かれていない」という意味です。</p>
 
+<p><img src="/assets/images/posts/sinatra/sinatra_basic_0002.jpg" alt="Sinatra doesn’t know this dittyのエラーページの画像" class="w-full md:w-md" /></p>
+
+<p>ページの下の「Try this:」には、このURLを表示するために app.rb に書けばよいコードの例が出ています。</p>
+
 <h3 id="url-の一部を受け取るパスパラメータ">URL の一部を受け取る（パスパラメータ）</h3>
 
 <p>URL の中に <code class="language-plaintext highlighter-rouge">:名前</code> と書くと、その部分を値として受け取れます。</p>
@@ -568,6 +572,8 @@
 </code></pre></div></div>
 
 <p><code class="language-plaintext highlighter-rouge">http://localhost:4567/hello/taro</code> を開くと <code class="language-plaintext highlighter-rouge">こんにちは、taroさん</code> と表示されます。</p>
+
+<p><img src="/assets/images/posts/sinatra/sinatra_basic_0003.jpg" alt="こんにちは、taroさんと表示された画像" class="w-full md:w-md" /></p>
 
 <p>受け取った値は <code class="language-plaintext highlighter-rouge">params</code> というハッシュに入っています。<code class="language-plaintext highlighter-rouge">:name</code> と書いた部分は <code class="language-plaintext highlighter-rouge">params[:name]</code> で取り出せます。</p>
 
