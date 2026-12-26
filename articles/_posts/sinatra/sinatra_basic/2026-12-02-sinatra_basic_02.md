@@ -68,6 +68,10 @@ URL ごとに違う文字が表示されれば成功です。
 
 存在しない URL（例：`http://localhost:4567/hoge`）を開くと、Sinatra が「Sinatra doesn’t know this ditty.」というエラーページを表示します。これは「そのルーティングは書かれていない」という意味です。
 
+<img src="/assets/images/posts/sinatra/sinatra_basic_0002.jpg" alt="Sinatra doesn’t know this dittyのエラーページの画像" class="w-full md:w-md">
+
+ページの下の「Try this:」には、このURLを表示するために app.rb に書けばよいコードの例が出ています。
+
 ### URL の一部を受け取る（パスパラメータ）
 
 URL の中に `:名前` と書くと、その部分を値として受け取れます。
@@ -81,6 +85,8 @@ end
 ```
 
 `http://localhost:4567/hello/taro` を開くと `こんにちは、taroさん` と表示されます。
+
+<img src="/assets/images/posts/sinatra/sinatra_basic_0003.jpg" alt="こんにちは、taroさんと表示された画像" class="w-full md:w-md">
 
 受け取った値は `params` というハッシュに入っています。`:name` と書いた部分は `params[:name]` で取り出せます。
 
